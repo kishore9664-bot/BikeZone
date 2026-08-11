@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spare Parts | BikeZone</title>
+<meta name="description" content="Shop 100+ premium bike spare parts and accessories at BikeZone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+  .page-hero{padding:150px 0 40px;}
+  .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+  .part-card{padding:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;transition:transform .25s ease,box-shadow .25s ease;}
+  .part-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.24);}
+  .part-card h3{font-size:1.05rem;margin-bottom:8px;}
+  .part-badge{display:inline-flex;padding:6px 12px;border-radius:999px;background:rgba(232,184,75,.14);color:var(--accent-gold);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+  .part-meta{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0;font-size:.92rem;color:var(--text-muted);}
+  .part-price{font-family:var(--font-display);font-size:1.2rem;color:var(--accent-gold);}
+  .part-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .filter-bar{display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:center;margin-bottom:36px;}
+  .filter-bar input,.filter-bar select{padding:14px 18px;border-radius:var(--radius-lg);border:1px solid var(--border-glass);background:rgba(255,255,255,.06);color:var(--text-main);width:100%;}
+  .filter-bar button{height:55px;}
+  .product-count{display:flex;align-items:center;gap:12px;color:var(--text-muted);font-size:.95rem;}
+  .product-count strong{color:var(--text-main);}
+  @media (max-width: 1024px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width: 720px){.filter-bar{grid-template-columns:1fr;}.product-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container-xl nav-inner">
+    <a href="index.html" class="brand"><i class="fa-solid fa-motorcycle"></i> Bike<span>Zone</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bikes.html">Bikes</a></li>
+      <li><a href="spare-parts.html" class="active">Spare Parts</a></li>
+      <li><a href="compare.html">Compare</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="nav-badge">3</span></a>
+      <a href="cart.html" class="nav-icon-btn" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="nav-badge">2</span></a>
+      <a href="login.html" class="btn btn-primary btn-sm d-none d-md-inline-flex">Sign In</a>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container-xl">
+    <span class="section-eyebrow">Spare Parts Store</span>
+    <h1 class="section-title">100+ Genuine Bike Parts & Accessories</h1>
+    <p class="section-subtitle">Browse reliable brake kits, engine components, electrical spares and ride essentials, all ready to ship across India.</p>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="filter-bar glass" data-aos="fade-up">
+      <input type="text" id="partsSearch" placeholder="Search spare parts..." oninput="filterSpareParts()">
+      <select id="partsCategory" onchange="filterSpareParts()">
+        <option value="">All Categories</option>
+        <option value="Brakes">Brakes</option>
+        <option value="Tires">Tires</option>
+        <option value="Engine">Engine</option>
+        <option value="Electrical">Electrical</option>
+        <option value="Drivetrain">Drivetrain</option>
+        <option value="Suspension">Suspension</option>
+        <option value="Bodywork">Bodywork</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+      <button class="btn btn-primary" onclick="resetSpareFilters()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div>
+        <span class="section-eyebrow">Inventory</span>
+        <h2 class="section-title" style="font-size:2rem; margin-bottom:0.25rem;">Spare Parts Gallery</h2>
+      </div>
+      <div class="product-count"><span><i class="fa-solid fa-box-open"></i></span><span>Showing <strong id="visibleCount">104</strong> of <strong>104</strong> spare parts</span></div>
+    </div>
+
+    <div class="product-grid" id="partsGrid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container-xl">
+    <div class="footer-bottom">
+      <span>© 2026 BikeZone. All rights reserved.</span>
+      <span>Trusted bike parts, built for every ride.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

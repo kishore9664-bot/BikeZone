@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | BikeZone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+  .page-hero-sm{padding:130px 0 20px;}
+  .checkout-step-track{display:flex;gap:0;margin-bottom:40px;}
+  .checkout-step{flex:1;text-align:center;padding-bottom:16px;border-bottom:3px solid var(--border-glass);color:var(--text-dim);font-size:.85rem;font-weight:600;}
+  .checkout-step.active{border-color:var(--accent-gold);color:var(--accent-gold);}
+  .checkout-step.done{border-color:var(--accent-gold);color:var(--text-muted);}
+  .payment-option{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(232,184,75,0.18);margin-bottom:12px;cursor:pointer;background:rgba(18, 6, 10, 0.92);transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+  .payment-option:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(0,0,0,0.18);}
+  .payment-option.selected{border-color:var(--accent-gold);background:rgba(30, 14, 18, 0.95);}
+  .payment-option input[type="radio"]{margin:0;flex-shrink:0;width:1.05rem;height:1.05rem;accent-color:var(--accent-gold);}
+  .payment-option i{color:var(--accent-gold);font-size:1.1rem;min-width:28px;}
+  .payment-option strong{color:var(--accent-gold);font-size:0.98rem;line-height:1.2;}
+  .payment-option p{color:rgba(232,184,75,0.75);margin:0;font-size:0.9rem;line-height:1.4;}
+  .payment-helper{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;margin-bottom:20px;}
+  .payment-note{color:var(--text-muted);max-width:100%;font-size:1.02rem;line-height:1.85;}
+  .payment-action-btn{white-space:nowrap;margin-top:0;padding:11px 26px;border-radius:999px;border:1px solid rgba(232,184,75,0.28);background:rgba(18,6,10,0.95);color:var(--accent-gold);}
+  .payment-action-btn:hover{background:rgba(232,184,75,0.12);}
+  .payment-details{padding:22px; margin-bottom:22px; background: rgba(13, 7, 11, 0.96); border:1px solid rgba(232,184,75,0.18); border-radius:24px;box-shadow:0 20px 40px rgba(0,0,0,0.22);}
+  .payment-details p{margin:0 0 12px; color:var(--text-main); font-size:1.02rem; line-height:1.9;}
+  .payment-details p:last-child{margin-bottom:0;}
+  .summary-card{padding:28px;position:sticky;top:110px;}
+  .summary-row{display:flex;justify-content:space-between;padding:10px 0;font-size:.92rem;color:var(--text-muted);}
+  .summary-row.total{border-top:1px solid var(--border-glass);margin-top:10px;padding-top:16px;font-size:1.15rem;color:var(--text-main);font-weight:700;}
+  .mini-cart-item{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:.85rem;}
+  .mini-cart-item img{width:50px;height:40px;object-fit:cover;border-radius:8px;}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container-xl nav-inner">
+    <a href="index.html" class="brand"><i class="fa-solid fa-motorcycle"></i> Bike<span>Zone</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bikes.html">Bikes</a></li>
+      <li><a href="spare-parts.html">Spare Parts</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero-sm">
+  <div class="container-xl">
+    <h1 class="section-title">Checkout</h1>
+  </div>
+</section>
+
+<section class="section pt-3">
+  <div class="container-xl">
+    <div class="checkout-step-track">
+      <div class="checkout-step done"><i class="fa-solid fa-check-circle"></i> Cart</div>
+      <div class="checkout-step active">Shipping & Payment</div>
+      <div class="checkout-step">Confirmation</div>
+    </div>
+
+    <form id="checkoutForm" novalidate>
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="glass p-4 mb-4">
+            <h5 class="mb-4"><i class="fa-solid fa-truck text-gold"></i> Shipping Address</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-control-group"><label>Full Name</label><input type="text" placeholder="Your full name" required></div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-control-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" required></div>
+              </div>
+              <div class="col-12">
+                <div class="form-control-group"><label>Street Address</label><input type="text" placeholder="House no, street, locality" required></div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-control-group"><label>City</label><input type="text" placeholder="City" required></div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-control-group"><label>State</label><input type="text" placeholder="State" required></div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-control-group"><label>Pincode</label><input type="text" placeholder="560001" pattern="[0-9]{6}" required></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass p-4">
+            <h5 class="mb-4"><i class="fa-solid fa-credit-card text-gold"></i> Payment Method</h5>
+            <div class="payment-helper">
+              <p class="payment-note mb-0">Choose the best checkout option for your order. Instant UPI/GPay is fastest, wallet payments are secure, and COD is available for convenience.</p>
+              <button type="button" class="btn btn-outline btn-sm payment-action-btn">Review payment options</button>
+            </div>
+            
+            <label class="payment-option selected">
+              <input type="radio" name="payment" value="gpay" checked style="accent-color:var(--accent-gold);">
+              <i class="fa-solid fa-mobile-screen fs-5 text-gold"></i>
+              <div><strong>GPay</strong><p class="text-muted small mb-0"></p></div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="upi" style="accent-color:var(--accent-gold);">
+              <i class="fa-solid fa-qrcode fs-5 text-gold"></i>
+              <div><strong>UPI</strong><p class="text-muted small mb-0"></p></div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="card" style="accent-color:var(--accent-gold);">
+              <i class="fa-solid fa-credit-card fs-5 text-gold"></i>
+              <div><strong>Credit / Debit Card</strong><p class="text-muted small mb-0"></p></div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="wallet" style="accent-color:var(--accent-gold);">
+              <i class="fa-solid fa-wallet fs-5 text-gold"></i>
+              <div><strong>Wallet   </strong><p class="text-muted small mb-0"></p></div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="cod" style="accent-color:var(--accent-gold);">
+              <i class="fa-solid fa-money-bill-wave fs-5 text-gold"></i>
+              <div><strong>CashonDelivery</strong><p class="text-muted small mb-0"></p></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="summary-card glass">
+            <h5 class="mb-4">Order Summary</h5>
+            <div class="mini-cart-item">
+              <img src="https://placehold.co/60x50/2b0812/e8b84b?text=P1" alt="Brake Pad Set">
+              <div class="flex-grow-1">Front Disc Brake Pad Set <span class="text-muted">× 2</span></div>
+              <span>₹2,900</span>
+            </div>
+            <div class="mini-cart-item">
+              <img src="https://placehold.co/60x50/2b0812/e8b84b?text=P2" alt="Helmet">
+              <div class="flex-grow-1">Full Face Helmet <span class="text-muted">× 1</span></div>
+              <span>₹3,500</span>
+            </div>
+            <div class="summary-row"><span>Subtotal</span><span>₹6,400</span></div>
+            <div class="summary-row"><span>Shipping</span><span>₹99</span></div>
+            <div class="summary-row"><span>GST (18%)</span><span>₹1,152</span></div>
+            <div class="summary-row total"><span>Total</span><span>₹7,651</span></div>
+            <button type="submit" class="btn btn-primary w-100 justify-content-center mt-3">Place Order <i class="fa-solid fa-lock"></i></button>
+            <p class="text-center text-dim small mt-3 mb-0"><i class="fa-solid fa-shield-halved"></i> Secure 256-bit SSL encrypted checkout</p>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container-xl">
+    <div class="footer-bottom">
+      <span>© 2026 BikeZone. All rights reserved.</span>
+      <span>Designed &amp; Built for Riders, By Riders.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script>
+  document.querySelectorAll('.payment-option').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.payment-option').forEach((o) => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      opt.querySelector('input').checked = true;
+    });
+  });
+
+  document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!this.checkValidity()) {
+      this.classList.add('was-validated');
+      return;
+    }
+    // TODO: POST order to /api/orders (see php/order.php or server.js route)
+    // Server must validate stock, recalculate totals, and create records in
+    // `orders`, `order_items`, and `payments` tables within a transaction.
+    alert('Order placed successfully! (This is a front-end demo — connect to the backend order API to go live.)');
+  });
+</script>
+</body>
+</html>

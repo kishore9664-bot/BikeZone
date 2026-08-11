@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Bikes | BikeZone</title>
+<meta name="description" content="Compare top bikes side-by-side and choose the best model for your ride.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+  .page-hero{padding:150px 0 40px;}
+  .compare-card{padding:28px 24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;}
+  .compare-card h3{margin-bottom:12px;}
+  .compare-card .price{font-size:2rem;color:var(--accent-gold);margin-bottom:12px;}
+  .compare-card ul{margin-bottom:20px;}
+  .compare-card li{margin-bottom:10px;color:var(--text-muted);}
+  .compare-table{border-collapse:collapse;width:100%;}
+  .compare-table th,.compare-table td{border:1px solid rgba(255,255,255,.12);padding:18px;}
+  .compare-table th{background:rgba(255,255,255,.06);text-align:left;}
+  .compare-table td{color:var(--text-muted);}
+  .compare-table td strong{color:var(--text-main);}
+  /* Compare controls */
+  .compare-controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .compare-search { padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); color:var(--text-main); min-width:260px; }
+  .compare-select { border-radius:14px; padding:10px 14px; background:linear-gradient(135deg, rgba(232,184,75,0.06), rgba(255,255,255,0.02)); border:1px solid rgba(232,184,75,0.12); color:var(--text-main); }
+  .compare-select option { color:var(--text-main); }
+  .compare-controls .btn { height:40px; }
+  .typeahead-list { position: absolute; background: linear-gradient(180deg, rgba(18,6,10,0.96), rgba(43,8,18,0.96)); border:1px solid rgba(232,184,75,0.08); margin-top:6px; width:100%; max-height:260px; overflow:auto; z-index:2200; border-radius:12px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+  .typeahead-item { padding:10px 12px; cursor:pointer; color:var(--text-main); }
+  .typeahead-item:hover { background: rgba(232,184,75,0.06); }
+  .compare-search { width:100%; }
+  /* Brand/model chooser modal */
+  .bm-modal { position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; z-index:3000; }
+  .bm-modal .panel { width:92%; max-width:1100px; max-height:80vh; background:linear-gradient(180deg,#0f0b0d,#1b0d12); border-radius:12px; padding:18px; overflow:hidden; color:var(--text-main); }
+  .bm-search { width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); margin-bottom:12px; }
+  .bm-grid { display:flex; gap:12px; height:calc(100% - 64px); }
+  .bm-brands { width:38%; overflow:auto; border-right:1px solid rgba(255,255,255,0.04); padding-right:8px; }
+  .bm-models { flex:1; overflow:auto; padding-left:8px; }
+  .bm-brand { padding:12px 10px; cursor:pointer; border-radius:8px; display:flex; align-items:center; gap:10px; }
+  .bm-brand:hover, .bm-brand.active { background: rgba(232,184,75,0.04); }
+  .bm-model { padding:10px 12px; cursor:pointer; border-radius:8px; }
+  .bm-model:hover { background: rgba(232,184,75,0.04); }
+  .bm-close { position:absolute; right:18px; top:12px; background:transparent; border:0; color:var(--text-main); font-size:1.2rem; }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container-xl nav-inner">
+    <a href="index.html" class="brand"><i class="fa-solid fa-motorcycle"></i> Bike<span>Zone</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bikes.html">Bikes</a></li>
+      <li><a href="spare-parts.html">Spare Parts</a></li>
+      <li><a href="compare.html" class="active">Compare</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="nav-badge">3</span></a>
+      <a href="cart.html" class="nav-icon-btn" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="nav-badge">2</span></a>
+      <a href="login.html" class="btn btn-primary btn-sm d-none d-md-inline-flex">Sign In</a>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container-xl">
+    <span class="section-eyebrow">Smart Comparison</span>
+    <h1 class="section-title">Compare Bikes Side-by-Side</h1>
+    <p class="section-subtitle">Analyze performance, comfort, and value across your top choices before you buy.</p>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Comparison Table</span>
+        <h2 class="section-title">Pick Your Perfect Ride</h2>
+        <p class="section-subtitle">We compare three popular models from different segments for a faster decision.</p>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5" data-aos="fade-up">
+      <div class="col-lg-4">
+        <article class="compare-card glass">
+          <span class="section-eyebrow">Cruiser</span>
+          <h3>Royal Enfield Classic 350</h3>
+          <div class="price">₹1,99,000</div>
+          <ul>
+            <li>349cc air-cooled engine</li>
+            <li>35 kmpl mileage</li>
+            <li>Dual-channel ABS</li>
+            <li>340 kg curb weight</li>
+          </ul>
+          <a href="bike-details.html" class="btn btn-outline btn-sm">View Details</a>
+        </article>
+      </div>
+      <div class="col-lg-4">
+        <article class="compare-card glass">
+          <span class="section-eyebrow">Sport</span>
+          <h3>KTM Duke 390</h3>
+          <div class="price">₹3,05,000</div>
+          <ul>
+            <li>373cc liquid-cooled engine</li>
+            <li>45 PS output</li>
+            <li>Ride-by-wire with quickshifter</li>
+            <li>167 km/h top speed</li>
+          </ul>
+          <a href="bike-details.html" class="btn btn-outline btn-sm">View Details</a>
+        </article>
+      </div>
+      <div class="col-lg-4">
+        <article class="compare-card glass">
+          <span class="section-eyebrow">Electric</span>
+          <h3>Ather 450X</h3>
+          <div class="price">₹1,45,000</div>
+          <ul>
+            <li>0-40 km/h in 3.3s</li>
+            <li>Range up to 116 km</li>
+            <li>Fast charging support</li>
+            <li>Smart dashboard and OTA updates</li>
+          </ul>
+          <a href="bikes.html" class="btn btn-outline btn-sm">Explore More</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="glass p-4" data-aos="fade-up">
+      <div class="d-flex gap-3 flex-wrap align-items-center mb-3 compare-controls">
+        <div style="min-width:280px;">
+          <label class="small text-muted">Compare</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="compareLeftInput" class="compare-search" placeholder="Search or pick any bike (brand or model)" aria-label="Compare left">
+            <button id="browseLeftBtn" class="btn btn-outline btn-sm" type="button" style="white-space:nowrap;">Browse</button>
+          </div>
+          <div id="compareLeftList" class="typeahead-list"></div>
+          <!-- Full select removed; typeahead suggestions include all bikes -->
+        </div>
+
+        <div class="d-flex gap-2 align-items-center">
+          <button id="swapCompare" class="btn btn-outline btn-sm">Swap</button>
+        </div>
+
+        <div style="min-width:280px;">
+          <label class="small text-muted">With</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="compareRightInput" class="compare-search" placeholder="Search or pick any bike (brand or model)" aria-label="Compare right">
+            <button id="browseRightBtn" class="btn btn-outline btn-sm" type="button" style="white-space:nowrap;">Browse</button>
+          </div>
+          <div id="compareRightList" class="typeahead-list"></div>
+        </div>
+
+        <div class="ms-auto">
+          <button id="runCompare" class="btn btn-primary btn-sm">Compare</button>
+        </div>
+      </div>
+
+      <div id="compareTableWrapper">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th>Classic 350</th>
+            <th>Duke 390</th>
+            <th>Ather 450X</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Engine / Motor</td><td><strong>349cc Petrol</strong></td><td><strong>373cc Petrol</strong></td><td><strong>Electric Motor</strong></td></tr>
+          <tr><td>Power</td><td>20.2 PS</td><td>43.5 PS</td><td>6 kW</td></tr>
+          <tr><td>Torque</td><td>27 Nm</td><td>37 Nm</td><td>72 Nm</td></tr>
+          <tr><td>Mileage / Range</td><td>35 kmpl</td><td>25 kmpl</td><td>116 km</td></tr>
+          <tr><td>ABS</td><td>Dual-channel</td><td>Dual-channel</td><td>Regenerative + ABS</td></tr>
+          <tr><td>Seat Height</td><td>800 mm</td><td>820 mm</td><td>780 mm</td></tr>
+          <tr><td>Price</td><td>₹1,99,000</td><td>₹3,05,000</td><td>₹1,45,000</td></tr>
+          <tr><td>Best for</td><td>Leisure cruising</td><td>Sporty street riding</td><td>City commuting</td></tr>
+        </tbody>
+      </table>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7" data-aos="fade-right">
+        <span class="section-eyebrow">How to Compare</span>
+        <h2 class="section-title">Choose the Right Bike Faster</h2>
+        <p class="section-subtitle">Match your priorities with the model that delivers the best value for your riding style.</p>
+        <ul class="section-subtitle" style="max-width:100%;">
+          <li>Consider daily commute distance and comfort first.</li>
+          <li>Compare fuel economy, maintenance, and resale support.</li>
+          <li>Weigh technology, safety features and service network.</li>
+          <li>Load your shortlist into buyer support for expert guidance.</li>
+        </ul>
+      </div>
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="glass p-4">
+          <h3>Comparison Checklist</h3>
+          <div class="d-flex gap-3 flex-column mt-3">
+            <div class="d-flex align-items-center gap-3"><i class="fa-solid fa-check text-gold"></i><span>Seat comfort & ergonomics</span></div>
+            <div class="d-flex align-items-center gap-3"><i class="fa-solid fa-check text-gold"></i><span>Service coverage in your city</span></div>
+            <div class="d-flex align-items-center gap-3"><i class="fa-solid fa-check text-gold"></i><span>Warranty and roadside assistance</span></div>
+            <div class="d-flex align-items-center gap-3"><i class="fa-solid fa-check text-gold"></i><span>Spare parts availability</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container-xl">
+    <div class="footer-bottom">
+      <span>© 2026 BikeZone. Compare smarter, ride better.</span>
+      <span>Every model evaluated for real riders.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script>
+  // Compare page logic: client-side compare data and rendering
+  (function(){
+    // Curated models with specs for defaults (R15 V4 and RC200)
+    const curated = {
+      'R15 V4': {
+        brand: 'Yamaha', model: 'R15 V4', engine: '155cc', power: '18.4 PS', torque: '14.2 Nm', mileage: '43 kmpl', abs: 'Dual-channel', seatHeight: '815 mm', price: '₹1,70,000', bestFor: 'Sporty riders'
+      },
+      'RC200': {
+        brand: 'TVS', model: 'RC200', engine: '197.75cc', power: '20.2 PS', torque: '18.1 Nm', mileage: '35 kmpl', abs: 'Dual-channel', seatHeight: '810 mm', price: '₹1,60,000', bestFor: 'Entry-level sport'
+      }
+    };
+
+    // Build a master list of compare options (curated + all bike models)
+    const compareOptions = [];
+    function buildOptions() {
+      compareOptions.length = 0;
+      // curated first
+      Object.keys(curated).forEach((key) => compareOptions.push({ value: key, label: key, curated: true }));
+      if (window.bikeData && Array.isArray(window.bikeData)) {
+        const seen = new Set();
+        for (const bike of window.bikeData) {
+          const name = bike.model;
+          const label = `${bike.brand} — ${name}`;
+          const value = `${bike.brand} — ${name}`; // use brand+model for disambiguation
+          if (!seen.has(value)) {
+            seen.add(value);
+            compareOptions.push({ value, label, curated: false });
+          }
+        }
+      }
+
+      // compareOptions now contains curated + all bikes from bikeData
+    }
+
+    // Ensure options are built (useful if buildOptions ran before bikeData existed)
+    function ensureOptionsBuilt() {
+      if (compareOptions.length <= Object.keys(curated).length) {
+        buildOptions();
+      }
+    }
+
+    function showSuggestions(side, query) {
+      // if bikeData isn't ready yet, poll briefly then rebuild options
+      const curatedCount = Object.keys(curated).length;
+      if ((compareOptions.length <= curatedCount) && !(window.bikeData && Array.isArray(window.bikeData) && window.bikeData.length)) {
+        const listElPending = document.getElementById(side === 'left' ? 'compareLeftList' : 'compareRightList');
+        if (listElPending) {
+          listElPending.innerHTML = '<div class="typeahead-item">Loading bikes...</div>';
+          listElPending.style.display = 'block';
+        }
+        let attempts = 0;
+        const poll = setInterval(() => {
+          attempts += 1;
+          if (window.bikeData && Array.isArray(window.bikeData) && window.bikeData.length) {
+            clearInterval(poll);
+            buildOptions();
+            showSuggestions(side, query);
+          } else if (attempts > 20) { // stop after ~2s
+            clearInterval(poll);
+            if (listElPending) listElPending.innerHTML = '<div class="typeahead-item text-muted">No bikes available.</div>';
+          }
+        }, 100);
+        return;
+      }
+
+      // ensure options built if bikeData exists but options not yet created
+      if ((compareOptions.length <= Object.keys(curated).length) && (window.bikeData && Array.isArray(window.bikeData) && window.bikeData.length)) {
+        buildOptions();
+      }
+
+      const listEl = document.getElementById(side === 'left' ? 'compareLeftList' : 'compareRightList');
+      if (!listEl) return;
+      const q = (query || '').toLowerCase().trim();
+      const items = compareOptions.filter((opt) => {
+        if (!q) return true;
+        return opt.label.toLowerCase().includes(q) || opt.value.toLowerCase().includes(q);
+      });
+      listEl.innerHTML = items.map(opt => `<div class="typeahead-item" data-value="${opt.value}">${opt.label}${opt.curated ? ' <small class="text-muted">(curated)</small>' : ''}</div>`).join('');
+      listEl.style.display = items.length ? 'block' : 'none';
+      // attach click handlers
+      listEl.querySelectorAll('.typeahead-item').forEach((el) => {
+        el.addEventListener('click', () => {
+          const v = el.getAttribute('data-value');
+          const leftInput = document.getElementById('compareLeftInput');
+          const rightInput = document.getElementById('compareRightInput');
+          if (side === 'left') {
+            if (leftInput) leftInput.value = v;
+          } else {
+            if (rightInput) rightInput.value = v;
+          }
+          listEl.style.display = 'none';
+          // immediately render comparison with updated inputs
+          const leftVal = leftInput ? leftInput.value : '';
+          const rightVal = rightInput ? rightInput.value : '';
+          renderComparison(leftVal, rightVal);
+        });
+      });
+    }
+
+    function resolveSpec(key) {
+      if (curated[key]) return curated[key];
+      if (window.bikeData) {
+        const found = window.bikeData.find(b => b.model === key || `${b.brand} — ${b.model}` === key || `${b.brand} — ${key}` === key);
+        if (found) return {
+          brand: found.brand,
+          model: found.model,
+          engine: found.engine,
+          power: found.topSpeed ? found.topSpeed : '',
+          torque: found.torque || '',
+          mileage: found.mileage,
+          abs: found.abs,
+          seatHeight: found.seatHeight,
+          price: `₹${found.price.toLocaleString()}`,
+          bestFor: found.category
+        };
+      }
+      return null;
+    }
+
+    function renderComparison(leftKey, rightKey) {
+      const leftSpec = resolveSpec(leftKey);
+      const rightSpec = resolveSpec(rightKey);
+      const wrapper = document.getElementById('compareTableWrapper');
+      if (!wrapper) return;
+      if (!leftSpec || !rightSpec) {
+        wrapper.innerHTML = '<div class="p-3 text-muted">Please select two valid models to compare.</div>';
+        return;
+      }
+      const rows = [
+        ['Brand', leftSpec.brand, rightSpec.brand],
+        ['Model', leftSpec.model, rightSpec.model],
+        ['Engine / Motor', leftSpec.engine, rightSpec.engine],
+        ['Power', leftSpec.power || '-', rightSpec.power || '-'],
+        ['Torque', leftSpec.torque || '-', rightSpec.torque || '-'],
+        ['Mileage / Range', leftSpec.mileage || '-', rightSpec.mileage || '-'],
+        ['ABS', leftSpec.abs || '-', rightSpec.abs || '-'],
+        ['Seat Height', leftSpec.seatHeight || '-', rightSpec.seatHeight || '-'],
+        ['Price', leftSpec.price || '-', rightSpec.price || '-'],
+        ['Best For', leftSpec.bestFor || '-', rightSpec.bestFor || '-']
+      ];
+
+      const table = document.createElement('table');
+      table.className = 'compare-table';
+      table.innerHTML = `
+        <thead><tr><th>Specification</th><th>${leftSpec.model}</th><th>${rightSpec.model}</th></tr></thead>
+        <tbody>
+          ${rows.map(r => `<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td><strong>${r[2]}</strong></td></tr>`).join('')}
+        </tbody>
+      `;
+      wrapper.innerHTML = '';
+      wrapper.appendChild(table);
+    }
+
+    /* Brand/Model chooser modal builder */
+    function openBrandModal(side) {
+      const modal = document.getElementById('brandModelModal');
+      if (!modal) return;
+      modal.dataset.side = side;
+      modal.style.display = 'flex';
+      const search = document.getElementById('brandModelSearch');
+      if (search) { search.value = ''; search.focus(); }
+      buildBrands();
+    }
+    window.openBrandModal = openBrandModal;
+
+    function closeBrandModal() {
+      const modal = document.getElementById('brandModelModal');
+      if (!modal) return;
+      modal.style.display = 'none';
+    }
+    window.closeBrandModal = closeBrandModal;
+
+    function buildBrands() {
+      const brandList = document.getElementById('brandList');
+      const modelList = document.getElementById('modelList');
+      if (!brandList || !modelList) return;
+      brandList.innerHTML = '<div class="typeahead-item text-muted">Loading brands...</div>';
+      modelList.innerHTML = '';
+      // wait for bikeData
+      const ensure = () => {
+        if (!window.bikeData || !Array.isArray(window.bikeData) || !window.bikeData.length) return false;
+        const brands = {};
+        for (const b of window.bikeData) {
+          if (!brands[b.brand]) brands[b.brand] = new Set();
+          brands[b.brand].add(b.model);
+        }
+        const sorted = Object.keys(brands).sort((a,b)=>a.localeCompare(b));
+        brandList.innerHTML = sorted.map(b => `<div class="bm-brand" data-brand="${b}"><strong>${b}</strong><span style="margin-left:auto;color:var(--text-muted);">${brands[b].size}</span></div>`).join('');
+        // attach handlers
+        brandList.querySelectorAll('.bm-brand').forEach((el) => {
+          el.addEventListener('click', () => {
+            brandList.querySelectorAll('.bm-brand').forEach(x=>x.classList.remove('active'));
+            el.classList.add('active');
+            const brand = el.getAttribute('data-brand');
+            const models = Array.from(brands[brand]).sort((x,y)=>x.localeCompare(y));
+            modelList.innerHTML = models.map(m => `<div class="bm-model" data-value="${brand} — ${m}">${m}</div>`).join('');
+            modelList.querySelectorAll('.bm-model').forEach((me) => {
+              me.addEventListener('click', () => {
+                const v = me.getAttribute('data-value');
+                const side = document.getElementById('brandModelModal').dataset.side || 'left';
+                if (side === 'left') document.getElementById('compareLeftInput').value = v;
+                else document.getElementById('compareRightInput').value = v;
+                closeBrandModal();
+                renderComparison(document.getElementById('compareLeftInput').value, document.getElementById('compareRightInput').value);
+              });
+            });
+          });
+        });
+      };
+      if (window.bikeData && window.bikeData.length) ensure(); else {
+        let at = 0; const poll = setInterval(()=>{ at+=1; if (window.bikeData && window.bikeData.length) { clearInterval(poll); ensure(); } else if (at>20) { clearInterval(poll); brandList.innerHTML = '<div class="typeahead-item text-muted">No bikes available</div>'; } }, 100);
+      }
+    }
+
+    // wire controls
+    document.addEventListener('DOMContentLoaded', () => {
+      buildOptions();
+      const leftInput = document.getElementById('compareLeftInput');
+      const rightInput = document.getElementById('compareRightInput');
+      const run = document.getElementById('runCompare');
+      const swap = document.getElementById('swapCompare');
+
+      // default selections
+      if (leftInput) leftInput.value = 'R15 V4';
+      if (rightInput) rightInput.value = 'RC200';
+      renderComparison(leftInput.value, rightInput.value);
+
+      if (run) run.addEventListener('click', () => renderComparison(leftInput.value, rightInput.value));
+      if (swap) swap.addEventListener('click', () => {
+        const tmp = leftInput.value; leftInput.value = rightInput.value; rightInput.value = tmp; renderComparison(leftInput.value, rightInput.value);
+      });
+
+      // wire typeahead inputs
+      if (leftInput) {
+        leftInput.addEventListener('input', (e) => showSuggestions('left', e.target.value));
+        leftInput.addEventListener('focus', (e) => showSuggestions('left', e.target.value));
+        leftInput.addEventListener('blur', () => setTimeout(()=> document.getElementById('compareLeftList').style.display = 'none', 150));
+      }
+      if (rightInput) {
+        rightInput.addEventListener('input', (e) => showSuggestions('right', e.target.value));
+        rightInput.addEventListener('focus', (e) => showSuggestions('right', e.target.value));
+        rightInput.addEventListener('blur', () => setTimeout(()=> document.getElementById('compareRightList').style.display = 'none', 150));
+      }
+
+      const browseLeft = document.getElementById('browseLeftBtn');
+      if (browseLeft) browseLeft.addEventListener('click', () => openBrandModal('left'));
+      const browseRight = document.getElementById('browseRightBtn');
+      if (browseRight) browseRight.addEventListener('click', () => openBrandModal('right'));
+
+      const modalSearch = document.getElementById('brandModelSearch');
+      if (modalSearch) {
+        modalSearch.addEventListener('input', (e) => filterBrandModal(e.target.value));
+      }
+
+      // typeahead inputs provide the full selection (curated + all bikes)
+
+      // if user landed with pending bike id from bikes page, pre-select it
+      const pending = localStorage.getItem('bikezone_compare_pick');
+      if (pending) {
+        if (rightInput) rightInput.value = pending;
+        localStorage.removeItem('bikezone_compare_pick');
+        renderComparison(leftInput.value, rightInput.value);
+      }
+    });
+  })();
+</script>
+<div id="brandModelModal" class="bm-modal" role="dialog" aria-hidden="true">
+  <div class="panel">
+    <button class="bm-close" type="button" aria-label="Close" onclick="closeBrandModal()">✕</button>
+    <h3 style="margin:0 0 12px 0;">Select Brand or Model</h3>
+    <input id="brandModelSearch" class="bm-search" placeholder="Search brands or models" aria-label="Search brands or models">
+    <div class="bm-grid">
+      <div id="brandList" class="bm-brands"></div>
+      <div id="modelList" class="bm-models"></div>
+    </div>
+  </div>
+</div>
+<script>
+function filterBrandModal(query) {
+  const brandList = document.getElementById('brandList');
+  const modelList = document.getElementById('modelList');
+  if (!brandList || !modelList) return;
+  const q = (query || '').toLowerCase().trim();
+  const brandEls = Array.from(brandList.querySelectorAll('.bm-brand'));
+  brandEls.forEach((el) => {
+    const text = el.textContent.toLowerCase();
+    el.style.display = text.includes(q) ? '' : 'none';
+  });
+  const activeBrand = brandList.querySelector('.bm-brand.active');
+  if (activeBrand && q) {
+    activeBrand.click();
+  }
+}
+</script>
+</body>
+</html>

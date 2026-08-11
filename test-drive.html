@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Drive | BikeZone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container-xl nav-inner">
+    <a href="index.html" class="brand"><i class="fa-solid fa-motorcycle"></i> Bike<span>Zone</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bikes.html">Bikes</a></li>
+      <li><a href="test-drive.html" class="active">Test Drive</a></li>
+      <li><a href="spare-parts.html">Spare Parts</a></li>
+      <li><a href="compare.html">Compare</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-primary btn-sm d-none d-md-inline-flex">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container-xl">
+    <span class="section-eyebrow">Experience the ride</span>
+    <h1 class="section-title">Book Your Test Ride</h1>
+    <p class="section-subtitle">Choose your favorite brand and book a test ride directly on the official website.</p>
+    <p class="text-muted">Fill the quick booking form to reserve a slot — our team will confirm the details and help you choose the perfect ride.</p>
+    <div class="mt-4">
+      <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#bookingModal">Book a Test Ride</button>
+      <a href="#brands" class="btn btn-outline-secondary btn-lg ms-2">Explore Bikes</a>
+    </div>
+  </div>
+</section>
+
+<section id="brands" class="section pt-0">
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
+        <a href="https://www.royalenfield.com/in/en/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="glass p-4 h-100 text-center">
+            <img src="images/royal-enfield.jpg" alt="Royal Enfield" style="width:100%;max-width:140px;height:110px;object-fit:contain;margin-bottom:16px;">
+            <h3 class="section-title" style="font-size:1.3rem;">Royal Enfield</h3>
+            <p class="text-muted mb-0">Book a test ride for Classic, Meteor, Bullet and more.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <a href="https://www.ktm.com/en-in.html" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="glass p-4 h-100 text-center">
+            <img src="images/ktm.jpg" alt="KTM" style="width:100%;max-width:140px;height:110px;object-fit:contain;margin-bottom:16px;">
+            <h3 class="section-title" style="font-size:1.3rem;">KTM</h3>
+            <p class="text-muted mb-0">Experience the Duke and RC series with a live test ride.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+        <a href="https://www.bajajauto.com/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="glass p-4 h-100 text-center">
+            <img src="images/bajaj.jpg" alt="Bajaj" style="width:100%;max-width:140px;height:110px;object-fit:contain;margin-bottom:16px;">
+            <h3 class="section-title" style="font-size:1.3rem;">Bajaj</h3>
+            <p class="text-muted mb-0">Book a test ride for Pulsar, Dominar and more.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <a href="https://www.yamaha-motor-india.com/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="glass p-4 h-100 text-center">
+            <img src="images/yamaha.jpg" alt="Yamaha" style="width:100%;max-width:140px;height:110px;object-fit:contain;margin-bottom:16px;">
+            <h3 class="section-title" style="font-size:1.3rem;">Yamaha</h3>
+            <p class="text-muted mb-0">Try the R15, MT15, FZ and other Yamaha models.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+        <a href="https://www.honda2wheelersindia.com/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="glass p-4 h-100 text-center">
+            <img src="images/honda.jpg" alt="Honda" style="width:100%;max-width:140px;height:110px;object-fit:contain;margin-bottom:16px;">
+            <h3 class="section-title" style="font-size:1.3rem;">Honda</h3>
+            <p class="text-muted mb-0">Book a test ride for Activa, SP125 and CB series.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <a href="https://www.tvsmotor.com/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="glass p-4 h-100 text-center">
+            <img src="images/tvs.jpg" alt="TVS" style="width:100%;max-width:140px;height:110px;object-fit:contain;margin-bottom:16px;">
+            <h3 class="section-title" style="font-size:1.3rem;">TVS</h3>
+            <p class="text-muted mb-0">Schedule a test ride for Apache and Raider family.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
+        <a href="https://www.atherenergy.com/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="glass p-4 h-100 text-center">
+            <img src="images/ather.jpg" alt="Ather" style="width:100%;max-width:140px;height:110px;object-fit:contain;margin-bottom:16px;">
+            <h3 class="section-title" style="font-size:1.3rem;">Ather</h3>
+            <p class="text-muted mb-0">Book a test ride for Ather 450X and 450S.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <a href="https://www.suzukimotorcycle.co.in/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="glass p-4 h-100 text-center">
+            <img src="images/suzuki.jpg" alt="Suzuki" style="width:100%;max-width:140px;height:110px;object-fit:contain;margin-bottom:16px;">
+            <h3 class="section-title" style="font-size:1.3rem;">Suzuki</h3>
+            <p class="text-muted mb-0">Try the Gixxer, V-Strom and more on a ride day.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container-xl">
+    <div class="footer-bottom">
+      <span>© 2026 BikeZone. All rights reserved.</span>
+      <span>Designed &amp; Built for Riders, By Riders.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="bookingModalLabel">Book a Test Ride</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="bookingForm" novalidate>
+          <div class="mb-3">
+            <label for="name" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="name" required>
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" required>
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+          <div class="mb-3">
+            <label for="phone" class="form-label">Phone</label>
+            <input type="tel" class="form-control" id="phone" required pattern="[0-9]{10}">
+            <div class="invalid-feedback">Please enter a 10-digit phone number.</div>
+          </div>
+          <div class="mb-3">
+            <label for="brand" class="form-label">Preferred Brand / Model</label>
+            <input type="text" class="form-control" id="brand" placeholder="e.g., Royal Enfield Classic 350">
+          </div>
+          <div class="mb-3">
+            <label for="date" class="form-label">Preferred Date</label>
+            <input type="date" class="form-control" id="date">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" id="submitBooking">Submit Booking</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({ duration: 700, once: true });
+
+  // Simple client-side validation and feedback
+  (function(){
+    const form = document.getElementById('bookingForm');
+    const submitBtn = document.getElementById('submitBooking');
+    submitBtn.addEventListener('click', function(){
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+      }
+      // Simulate booking submit
+      const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+      modal.hide();
+      // Show a quick success alert
+      const alert = document.createElement('div');
+      alert.className = 'alert alert-success position-fixed bottom-0 end-0 m-4 shadow';
+      alert.style.zIndex = 1080;
+      alert.textContent = 'Thanks! Your test ride request has been received. We will contact you shortly.';
+      document.body.appendChild(alert);
+      setTimeout(()=> alert.classList.add('fade'), 10);
+      setTimeout(()=> alert.remove(), 5000);
+      form.reset();
+      form.classList.remove('was-validated');
+    });
+  })();
+</script>
+<script src="js/script.js"></script>
+</body>
+</html>

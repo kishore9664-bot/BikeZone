@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BikeZone | Ride. Own the road.</title>
+<meta name="description" content="BikeZone - Premium bike sales, spare parts and accessories marketplace.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Bootstrap 5 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+<!-- AOS Animation -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+<!-- Swiper JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- NAVIGATION BAR -->
+<!-- ============================================================ -->
+<nav class="navbar">
+  <div class="container-xl nav-inner">
+    <div class="nav-left">
+      <button id="brandMenuBtn" aria-label="Menu" class="btn btn-outline btn-sm brand-menu-btn" title="Menu"><i class="fa-solid fa-bars"></i></button>
+      <a href="index.html" class="brand"><i class="fa-solid fa-motorcycle"></i> Bike<span>Zone</span></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="bikes.html">Bikes</a></li>
+      <li><a href="test-drive.html">Test Drive</a></li>
+      <li><a href="spare-parts.html">Spare Parts</a></li>
+      <li><a href="compare.html">Compare</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist">
+        <i class="fa-regular fa-heart"></i>
+        <span class="nav-badge">3</span>
+      </a>
+      <a href="cart.html" class="nav-icon-btn" aria-label="Cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="nav-badge">2</span>
+      </a>
+      <a href="login.html" class="btn btn-primary btn-sm d-none d-md-inline-flex">Sign In</a>
+      <button id="themeToggleButton" class="btn btn-outline btn-sm theme-toggle-btn d-none d-md-inline-flex" type="button" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<div id="sideMenu" class="side-menu" aria-hidden="true">
+  <div class="side-menu-header">
+    <button id="sideMenuClose" class="btn btn-outline btn-sm">Close</button>
+  </div>
+  <div class="side-menu-body">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bikes.html">New Bikes</a></li>
+      <li><a href="test-drive.html">Test Drive</a></li>
+      <li><a href="bikes.html?category=Scooter">New Scooters</a></li>
+      <li><a href="bikes.html?category=Electric">Electric Bikes</a></li>
+      <li><a href="bikes.html?used=1">Used Bikes</a></li>
+      <li class="menu-section">Tools & Resources</li>
+      <li><a href="compare.html">Compare Bikes</a></li>
+      <li><a href="bike-loan.html">Bike Loan</a></li>
+      <li><a href="emi-calculator.html">EMI Calculator</a></li>
+      <li><a href="#">News and Reviews</a></li>
+      <li class="menu-section">Profile & Preferences</li>
+      <li><a href="#" id="toggleDarkMode">Dark Mode</a></li>
+      <li>
+        <button id="chooseLanguage" class="menu-action" type="button">Choose Language <span id="selectedLanguage">English</span></button>
+      </li>
+      <li id="languagePicker" class="language-picker d-none">
+        <select id="languageSelect" aria-label="Choose language">
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Tamil">Tamil</option>
+          <option value="Telugu">Telugu</option>
+          <option value="Kannada">Kannada</option>
+        </select>
+        <button id="languageApplyBtn" class="btn btn-primary btn-sm mt-3" type="button">Set Language</button>
+      </li>
+      <li><a href="#">Feedback</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // simple handler for the brand menu (hamburger)
+  // side menu toggle and close behavior
+  (function(){
+    const btn = document.getElementById('brandMenuBtn');
+    const menu = document.getElementById('sideMenu');
+    const closeBtn = document.getElementById('sideMenuClose');
+    if (!btn || !menu) return;
+    function openMenu() { menu.classList.add('open'); menu.setAttribute('aria-hidden','false'); }
+    function closeMenu() { menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); }
+    btn.addEventListener('click', (ev) => { ev.stopPropagation(); openMenu(); });
+    if (closeBtn) closeBtn.addEventListener('click', (ev) => { ev.stopPropagation(); closeMenu(); });
+    // click outside to close
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target) && e.target !== btn) closeMenu(); });
+    // close on ESC
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  })();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const chooseLanguage = document.getElementById('chooseLanguage');
+    const languagePicker = document.getElementById('languagePicker');
+    const languageSelect = document.getElementById('languageSelect');
+    const selectedLanguage = document.getElementById('selectedLanguage');
+    const languageApply = document.getElementById('languageApplyBtn');
+
+    if (chooseLanguage && languagePicker) {
+      chooseLanguage.addEventListener('click', () => {
+        languagePicker.classList.toggle('d-none');
+      });
+    }
+
+    if (languageSelect && selectedLanguage) {
+      languageSelect.addEventListener('change', (event) => {
+        selectedLanguage.textContent = event.target.value;
+      });
+    }
+
+    if (languageApply && languagePicker) {
+      languageApply.addEventListener('click', () => {
+        languagePicker.classList.add('d-none');
+      });
+    }
+  });
+</script>
+
+<!-- ============================================================ -->
+<!-- HERO BANNER -->
+<!-- ============================================================ -->
+<header class="hero">
+  <div class="container-xl hero-grid">
+    <div data-aos="fade-right">
+      <span class="hero-badge glass"><i class="fa-solid fa-bolt text-gold"></i> India's Premium Bike Marketplace</span>
+      <h1 class="hero-title">Ride Bold. <br><span class="stroke">Own</span> The Road.</h1>
+      <p class="hero-desc">Discover the latest bikes, premium cruisers, electric scooters and genuine spare parts — all in one place. Compare specs, read real reviews, and order with confidence.</p>
+      <div class="hero-cta">
+        <a href="bikes.html" class="btn btn-primary">Explore Bikes <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="spare-parts.html" class="btn btn-outline">Shop Spare Parts</a>
+      </div>
+
+      <!-- Signature element: dashboard gauge strip -->
+      <div class="gauge-strip glass">
+        <div class="gauge-item">
+          <span class="gauge-value" data-count="500" data-suffix="+">0</span>
+          <span class="gauge-label">Bike Models</span>
+          <div class="gauge-needle"></div>
+        </div>
+        <div class="gauge-item">
+          <span class="gauge-value" data-count="120" data-suffix="+">0</span>
+          <span class="gauge-label">Cities Served</span>
+          <div class="gauge-needle"></div>
+        </div>
+        <div class="gauge-item">
+          <span class="gauge-value" data-count="98" data-suffix="%">0</span>
+          <span class="gauge-label">Happy Riders</span>
+          <div class="gauge-needle"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-aos="fade-left">
+      <div class="feature-animation">
+        <div class="ride-path"></div>
+        <div class="ride-dot ride-dot-1"></div>
+        <div class="ride-dot ride-dot-2"></div>
+        <div class="ride-dot ride-dot-3"></div>
+        <div class="ride-dot ride-dot-4"></div>
+        <div class="ride-dot ride-dot-5"></div>
+        <div class="ride-connectors">
+          <div class="ride-connector c1"></div>
+          <div class="ride-connector c2"></div>
+          <div class="ride-connector c3"></div>
+          <div class="ride-connector c4"></div>
+        </div>
+        <div class="ride-wave ride-wave-1"></div>
+        <div class="ride-wave ride-wave-2"></div>
+        <div class="ride-spark ride-spark-1"></div>
+        <div class="ride-spark ride-spark-2"></div>
+        <div class="ride-spark ride-spark-3"></div>
+        <div class="ride-bike"><i class="fa-solid fa-motorcycle"></i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- FEATURED BIKE BRANDS (Swiper) -->
+<!-- ============================================================ -->
+<section class="brand-strip">
+  <div class="container-xl">
+    <div class="swiper brandSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide brand-slide">Royal Enfield</div>
+        <div class="swiper-slide brand-slide">Bajaj</div>
+        <div class="swiper-slide brand-slide">TVS</div>
+        <div class="swiper-slide brand-slide">Yamaha</div>
+        <div class="swiper-slide brand-slide">KTM</div>
+        <div class="swiper-slide brand-slide">Honda</div>
+        <div class="swiper-slide brand-slide">Ather</div>
+        <div class="swiper-slide brand-slide">Ola Electric</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- BIKE CATEGORIES -->
+<!-- ============================================================ -->
+<section class="section">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Browse by Type</span>
+        <h2 class="section-title">Bike Categories</h2>
+      </div>
+      <a href="bikes.html" class="btn btn-outline btn-sm">View All Categories</a>
+    </div>
+    <div class="category-scroll" data-aos="fade-up">
+      <a href="bikes.html?category=Sports" class="category-chip glass"><i class="fa-solid fa-gauge-high"></i><h4>Sports</h4></a>
+      <a href="bikes.html?category=Cruiser" class="category-chip glass"><i class="fa-solid fa-road"></i><h4>Cruiser</h4></a>
+      <a href="bikes.html?category=Electric" class="category-chip glass"><i class="fa-solid fa-bolt"></i><h4>Electric</h4></a>
+      <a href="bikes.html?category=Scooter" class="category-chip glass"><i class="fa-solid fa-motorcycle"></i><h4>Scooter</h4></a>
+      <a href="bikes.html?category=Premium" class="category-chip glass"><i class="fa-solid fa-crown"></i><h4>Premium</h4></a>
+      <a href="bikes.html?category=Commuter" class="category-chip glass"><i class="fa-solid fa-city"></i><h4>Commuter</h4></a>
+      <a href="bikes.html?category=Naked" class="category-chip glass"><i class="fa-solid fa-shield-halved"></i><h4>Naked</h4></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CITY DEALERS -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Dealer Network</span>
+        <h2 class="section-title">Trusted Dealers in Top Cities</h2>
+      </div>
+      <a href="bikes.html" class="btn btn-outline btn-sm">View All Cities</a>
+    </div>
+    <div class="row g-4 city-grid" data-aos="fade-up">
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Chennai</h5><p>288 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Bangalore</h5><p>388 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Chandigarh</h5><p>25 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Ahmedabad</h5><p>184 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Delhi</h5><p>609 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Ghaziabad</h5><p>82 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Coimbatore</h5><p>112 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Hyderabad</h5><p>259 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Karaikudi</h5><p>45 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Kolkata</h5><p>147 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Lucknow</h5><p>84 dealers nearby</p></article></div>
+      <div class="col-sm-6 col-lg-3"><article class="city-card glass"><div class="city-card-icon"><i class="fa-solid fa-city"></i></div><h5>Mumbai</h5><p>238 dealers nearby</p></article></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- BIKE BRANDS -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Manufacturers</span>
+        <h2 class="section-title">Bike Brands</h2>
+        <p class="section-subtitle">Browse popular manufacturers and quick specs — filter by budget, body style and mileage.</p>
+      </div>
+      <a href="bikes.html" class="btn btn-outline btn-sm">View All Brands</a>
+    </div>
+
+    <div class="row g-4 brands-grid" data-aos="fade-up">
+      <div class="col-lg-4 col-md-6">
+        <a href="bikes.html?brand=Royal Enfield" class="brand-card glass d-flex gap-3 align-items-center p-3 text-decoration-none">
+          <img src="images/royal-enfield.jpg" alt="Royal Enfield" class="brand-image rounded-3">
+          <div class="brand-info">
+            <h5>Royal Enfield</h5>
+            <div class="brand-meta">Brand: Royal Enfield</div>
+            <div class="brand-meta">Budget: ₹80,000 – ₹2,50,000</div>
+            <div class="brand-meta">Body Style: Cruiser</div>
+            <div class="brand-meta">Mileage: ~36 kmpl</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="bikes.html?brand=KTM" class="brand-card glass d-flex gap-3 align-items-center p-3 text-decoration-none">
+          <img src="images/ktm.jpg" alt="KTM" class="brand-image rounded-3">
+          <div class="brand-info">
+            <h5>KTM</h5>
+            <div class="brand-meta">Brand: KTM</div>
+            <div class="brand-meta">Budget: ₹1,20,000 – ₹4,00,000</div>
+            <div class="brand-meta">Body Style: Sports / Naked</div>
+            <div class="brand-meta">Mileage: ~25 kmpl</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="bikes.html?brand=Honda" class="brand-card glass d-flex gap-3 align-items-center p-3 text-decoration-none">
+          <img src="images/honda.jpg" alt="Honda" class="brand-image rounded-3">
+          <div class="brand-info">
+            <h5>Honda</h5>
+            <div class="brand-meta">Brand: Honda</div>
+            <div class="brand-meta">Budget: ₹60,000 – ₹2,00,000</div>
+            <div class="brand-meta">Body Style: Commuter / Scooter</div>
+            <div class="brand-meta">Mileage: ~45 kmpl</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="bikes.html?brand=Yamaha" class="brand-card glass d-flex gap-3 align-items-center p-3 text-decoration-none">
+          <img src="images/yamaha.jpg" alt="Yamaha" class="brand-image rounded-3">
+          <div class="brand-info">
+            <h5>Yamaha</h5>
+            <div class="brand-meta">Brand: Yamaha</div>
+            <div class="brand-meta">Budget: ₹70,000 – ₹3,50,000</div>
+            <div class="brand-meta">Body Style: Naked / Sport</div>
+            <div class="brand-meta">Mileage: ~40 kmpl</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="bikes.html?brand=TVS" class="brand-card glass d-flex gap-3 align-items-center p-3 text-decoration-none">
+          <img src="images/tvs.jpg" alt="TVS" class="brand-image rounded-3">
+          <div class="brand-info">
+            <h5>TVS</h5>
+            <div class="brand-meta">Brand: TVS</div>
+            <div class="brand-meta">Budget: ₹55,000 – ₹1,80,000</div>
+            <div class="brand-meta">Body Style: Sports / Commuter</div>
+            <div class="brand-meta">Mileage: ~42 kmpl</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="bikes.html?brand=Ather" class="brand-card glass d-flex gap-3 align-items-center p-3 text-decoration-none">
+          <img src="images/ather.jpg" alt="Ather" class="brand-image rounded-3">
+          <div class="brand-info">
+            <h5>Ather</h5>
+            <div class="brand-meta">Brand: Ather</div>
+            <div class="brand-meta">Budget: ₹1,00,000 – ₹1,50,000</div>
+            <div class="brand-meta">Body Style: Electric Scooter</div>
+            <div class="brand-meta">Mileage: ~120 km/charge</div>
+          </div>
+        </a>
+      </div>
+      
+      <div class="col-lg-4 col-md-6">
+        <a href="bikes.html?brand=Bajaj" class="brand-card glass d-flex gap-3 align-items-center p-3 text-decoration-none">
+          <img src="images/bajaj.jpg" alt="Bajaj" class="brand-image rounded-3">
+          <div class="brand-info">
+            <h5>Bajaj</h5>
+            <div class="brand-meta">Budget: ₹60,000 – ₹2,50,000</div>
+            <div class="brand-meta">Body Style: Commuter / Sports</div>
+            <div class="brand-meta">Mileage: ~40 kmpl</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="bikes.html?brand=Suzuki" class="brand-card glass d-flex gap-3 align-items-center p-3 text-decoration-none">
+          <img src="images/suzuki.jpg" alt="Suzuki" class="brand-image rounded-3">
+          <div class="brand-info">
+            <h5>Suzuki</h5>
+            <div class="brand-meta">Budget: ₹80,000 – ₹3,00,000</div>
+            <div class="brand-meta">Body Style: Sport / Touring</div>
+            <div class="brand-meta">Mileage: ~38 kmpl</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <a href="bikes.html" class="brand-card glass d-flex gap-3 align-items-center p-3 text-decoration-none justify-content-center text-center">
+          <div class="brand-image rounded-3 d-flex align-items-center justify-content-center" style="background:rgba(232,184,75,0.12);min-width:96px;min-height:96px;">
+            <i class="fa-solid fa-layer-group" style="font-size:2rem;color:var(--accent-gold);"></i>
+          </div>
+          <div class="brand-info">
+            <h5>View All Brands</h5>
+            <div class="brand-meta">Explore every brand</div>
+            <div class="brand-meta">See all available models</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ai-agent-section">
+  <div class="container-xl">
+    <div class="ai-agent-card glass" data-aos="fade-up">
+      <div class="ai-agent-card-content">
+        <div class="ai-agent-badge">AI</div>
+        <h2>BikeZone AI Agent</h2>
+        <p>Ask bike questions and get instant answers directly on the homepage. No external page is required.</p>
+        <div class="ai-agent-links">
+          <button class="btn btn-outline btn-sm ai-service-btn active" data-source="BikeZone AI">BikeZone AI</button>
+          <button class="btn btn-outline btn-sm ai-service-btn" data-source="Gemini">Gemini</button>
+          <button class="btn btn-outline btn-sm ai-service-btn" data-source="Copilot">Copilot</button>
+        </div>
+      </div>
+      <div class="ai-agent-card-action">
+        <button id="openAiAgentBtn" class="btn btn-primary btn-sm">Open AI Agent</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="speed-divider"></div>
+
+<!-- ============================================================ -->
+<!-- SEARCH & FILTER SECTION -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="filter-bar glass" data-aos="fade-up">
+      <input type="text" id="filterSearch" placeholder="Search bikes e.g. Classic 350" onkeyup="filterBikes()">
+      <div class="select-wrap">
+        <select id="filterBrand" onchange="filterBikes()">
+          <option value="">All Brands</option>
+          <option value="Royal Enfield">Royal Enfield</option>
+          <option value="KTM">KTM</option>
+          <option value="Bajaj">Bajaj</option>
+          <option value="Suzuki">Suzuki</option>
+          <option value="TVS">TVS</option>
+          <option value="Ather">Ather</option>
+        </select>
+      </div>
+
+      <div class="select-wrap">
+        <select id="filterCategory" onchange="filterBikes()">
+          <option value="">All Categories</option>
+          <option value="Sports">Sports</option>
+          <option value="Cruiser">Cruiser</option>
+          <option value="Electric">Electric</option>
+        </select>
+      </div>
+
+      <div class="select-wrap">
+        <select id="filterPrice" onchange="filterBikes()">
+          <option value="">Any Price</option>
+          <option value="0-150000">Under ₹1.5L</option>
+          <option value="150000-250000">₹1.5L - ₹2.5L</option>
+          <option value="250000-500000">₹2.5L - ₹5L</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="filterBikes()"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- LATEST BIKES -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Just Arrived</span>
+        <h2 class="section-title">Latest Bikes</h2>
+        <p class="section-subtitle">Fresh off the assembly line — the newest models added to BikeZone this month.</p>
+      </div>
+      <a href="bikes.html" class="btn btn-outline btn-sm">View All Bikes</a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+        <div class="bike-card glass" data-bike-item data-brand="Royal Enfield" data-category="Cruiser" data-price="199000" data-name="Classic 350">
+          <div class="bike-card-img">
+            <span class="bike-tag">New</span>
+            <button type="button" class="bike-wishlist-btn" data-wishlist-id="classic-350"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://placehold.co/400x300/2b0812/e8b84b?text=Classic+350" alt="Classic 350">
+          </div>
+          <div class="bike-card-body">
+            <span class="bike-card-brand">Royal Enfield</span>
+            <h3 class="bike-card-title">Classic 350</h3>
+            <div class="bike-specs-row">
+              <span><i class="fa-solid fa-gauge"></i> 349cc</span>
+              <span><i class="fa-solid fa-gas-pump"></i> 36.5 kmpl</span>
+            </div>
+            <div class="bike-card-footer">
+              <div class="bike-price">
+                <span class="price-current">₹1,99,000</span>
+                <span class="price-old">₹2,15,000</span>
+              </div>
+              <div class="d-flex gap-2">
+                <a href="bike-details.html" class="btn btn-primary btn-sm">View</a>
+                <a href="https://www.royalenfield.com/in/en/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="bike-card glass" data-bike-item data-brand="KTM" data-category="Sports" data-price="305000" data-name="Duke 390">
+          <div class="bike-card-img">
+            <span class="bike-tag">New</span>
+            <button type="button" class="bike-wishlist-btn" data-wishlist-id="duke-390"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://placehold.co/400x300/2b0812/e8b84b?text=Duke+390" alt="Duke 390">
+          </div>
+          <div class="bike-card-body">
+            <span class="bike-card-brand">KTM</span>
+            <h3 class="bike-card-title">Duke 390</h3>
+            <div class="bike-specs-row">
+              <span><i class="fa-solid fa-gauge"></i> 373cc</span>
+              <span><i class="fa-solid fa-gas-pump"></i> 25 kmpl</span>
+            </div>
+            <div class="bike-card-footer">
+              <div class="bike-price">
+                <span class="price-current">₹3,05,000</span>
+                <span class="price-old">₹3,20,000</span>
+              </div>
+              <div class="d-flex gap-2">
+                <a href="bike-details.html" class="btn btn-primary btn-sm">View</a>
+                <a href="https://www.ktm.com/en-in.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="bike-card glass" data-bike-item data-brand="Ather" data-category="Electric" data-price="145000" data-name="Ather 450X">
+          <div class="bike-card-img">
+            <span class="bike-tag">Electric</span>
+            <button type="button" class="bike-wishlist-btn" data-wishlist-id="ather-450x"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://placehold.co/400x300/2b0812/e8b84b?text=Ather+450X" alt="Ather 450X">
+          </div>
+          <div class="bike-card-body">
+            <span class="bike-card-brand">Ather</span>
+            <h3 class="bike-card-title">Ather 450X</h3>
+            <div class="bike-specs-row">
+              <span><i class="fa-solid fa-bolt"></i> 90 km/h</span>
+              <span><i class="fa-solid fa-battery-full"></i> Fast Charge</span>
+            </div>
+            <div class="bike-card-footer">
+              <div class="bike-price">
+                <span class="price-current">₹1,45,000</span>
+                <span class="price-old">₹1,55,000</span>
+              </div>
+              <div class="d-flex gap-2">
+                <a href="bike-details.html" class="btn btn-primary btn-sm">View</a>
+                <a href="https://www.atherenergy.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="bike-card glass" data-bike-item data-brand="TVS" data-category="Sports" data-price="275000" data-name="Apache RTR 310">
+          <div class="bike-card-img">
+            <span class="bike-tag">Trending</span>
+            <button type="button" class="bike-wishlist-btn" data-wishlist-id="apache-rtr-310"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://placehold.co/400x300/2b0812/e8b84b?text=Apache+RTR+310" alt="Apache RTR 310">
+          </div>
+          <div class="bike-card-body">
+            <span class="bike-card-brand">TVS</span>
+            <h3 class="bike-card-title">Apache RTR 310</h3>
+            <div class="bike-specs-row">
+              <span><i class="fa-solid fa-gauge"></i> 312cc</span>
+              <span><i class="fa-solid fa-gas-pump"></i> 28 kmpl</span>
+            </div>
+            <div class="bike-card-footer">
+              <div class="bike-price">
+                <span class="price-current">₹2,75,000</span>
+              </div>
+              <div class="d-flex gap-2">
+                <a href="bike-details.html" class="btn btn-primary btn-sm">View</a>
+                <a href="https://www.tvsmotor.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- POPULAR / PREMIUM / ELECTRIC / SPORTS / CRUISER / SCOOTER TABS -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Curated Collections</span>
+        <h2 class="section-title">Explore By Style</h2>
+      </div>
+    </div>
+
+    <ul class="nav nav-pills mb-4 gap-2" id="collectionTabs" role="tablist" data-aos="fade-up">
+      <li class="nav-item"><a class="nav-link btn btn-outline btn-sm" href="bikes.html?category=Popular">Popular</a></li>
+      <li class="nav-item"><a class="nav-link btn btn-outline btn-sm" href="bikes.html?category=Premium">Premium</a></li>
+      <li class="nav-item"><a class="nav-link btn btn-outline btn-sm" href="bikes.html?category=Electric">Electric</a></li>
+      <li class="nav-item"><a class="nav-link btn btn-outline btn-sm" href="bikes.html?category=Sports">Sports</a></li>
+      <li class="nav-item"><a class="nav-link btn btn-outline btn-sm" href="bikes.html?category=Cruiser">Cruiser</a></li>
+      <li class="nav-item"><a class="nav-link btn btn-outline btn-sm" href="bikes.html?category=Scooter">Scooter</a></li>
+      <li class="nav-item"><a class="nav-link btn btn-outline btn-sm" href="bikes.html?category=Commuter">Commuter</a></li>
+      <li class="nav-item"><a class="nav-link btn btn-outline btn-sm" href="bikes.html?category=Naked">Naked</a></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="popular">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+            <div class="bike-card glass">
+              <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=Meteor+350" alt="Meteor 350"></div>
+              <div class="bike-card-body">
+                <span class="bike-card-brand">Royal Enfield</span>
+                <h3 class="bike-card-title">Meteor 350</h3>
+                <div class="bike-card-footer"><span class="price-current">₹2,19,000</span><div class="d-flex gap-2"><a href="bike-details.html" class="btn btn-primary btn-sm">View</a><a href="https://www.royalenfield.com/in/en/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="bike-card glass">
+              <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=Ola+S1+Pro" alt="Ola S1 Pro"></div>
+              <div class="bike-card-body">
+                <span class="bike-card-brand">Ola Electric</span>
+                <h3 class="bike-card-title">Ola S1 Pro</h3>
+                <div class="bike-card-footer"><span class="price-current">₹1,29,000</span><div class="d-flex gap-2"><a href="bike-details.html" class="btn btn-primary btn-sm">View</a><a href="https://www.olaelectric.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="bike-card glass">
+              <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=MT-15+V2" alt="MT-15 V2"></div>
+              <div class="bike-card-body">
+                <span class="bike-card-brand">Yamaha</span>
+                <h3 class="bike-card-title">MT-15 V2</h3>
+                <div class="bike-card-footer"><span class="price-current">₹1,75,000</span><div class="d-flex gap-2"><a href="bike-details.html" class="btn btn-primary btn-sm">View</a><a href="https://www.yamaha-motor-india.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="premium">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="bike-card glass">
+              <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=Interceptor+650" alt="Interceptor 650"></div>
+              <div class="bike-card-body">
+                <span class="bike-card-brand">Royal Enfield</span>
+                <h3 class="bike-card-title">Interceptor 650</h3>
+                <div class="bike-card-footer"><span class="price-current">₹3,49,000</span><div class="d-flex gap-2"><a href="bike-details.html" class="btn btn-primary btn-sm">View</a><a href="https://www.royalenfield.com/in/en/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="electric">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="bike-card glass">
+              <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=Ather+450X" alt="Ather 450X"></div>
+              <div class="bike-card-body">
+                <span class="bike-card-brand">Ather</span>
+                <h3 class="bike-card-title">Ather 450X</h3>
+                <div class="bike-card-footer"><span class="price-current">₹1,45,000</span><div class="d-flex gap-2"><a href="bike-details.html" class="btn btn-primary btn-sm">View</a><a href="https://www.atherenergy.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="sports">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="bike-card glass">
+              <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=Duke+390" alt="Duke 390"></div>
+              <div class="bike-card-body">
+                <span class="bike-card-brand">KTM</span>
+                <h3 class="bike-card-title">Duke 390</h3>
+                <div class="bike-card-footer"><span class="price-current">₹3,05,000</span><div class="d-flex gap-2"><a href="bike-details.html" class="btn btn-primary btn-sm">View</a><a href="https://www.ktm.com/en-in.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="cruiser">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="bike-card glass">
+              <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=Classic+350" alt="Classic 350"></div>
+              <div class="bike-card-body">
+                <span class="bike-card-brand">Royal Enfield</span>
+                <h3 class="bike-card-title">Classic 350</h3>
+                <div class="bike-card-footer"><span class="price-current">₹1,99,000</span><div class="d-flex gap-2"><a href="bike-details.html" class="btn btn-primary btn-sm">View</a><a href="https://www.royalenfield.com/in/en/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="scooter">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="bike-card glass">
+              <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=Activa+6G" alt="Activa 6G"></div>
+              <div class="bike-card-body">
+                <span class="bike-card-brand">Honda</span>
+                <h3 class="bike-card-title">Activa 6G</h3>
+                <div class="bike-card-footer"><span class="price-current">₹89,000</span><div class="d-flex gap-2"><a href="bike-details.html" class="btn btn-primary btn-sm">View</a><a href="https://www.honda2wheelersindia.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Book Now</a></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="speed-divider"></div>
+
+<!-- ============================================================ -->
+<!-- FEATURED SPARE PARTS -->
+<!-- ============================================================ -->
+<section class="section pt-0 spare-section">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Genuine Parts</span>
+        <h2 class="section-title">Featured Spare Parts</h2>
+      </div>
+      <a href="spare-parts.html" class="btn btn-outline btn-sm">Shop All Parts</a>
+    </div>
+    <div class="spare-motion-layer">
+      <span class="spare-dot dot-one"></span>
+      <span class="spare-dot dot-two"></span>
+      <span class="spare-dot dot-three"></span>
+    </div>
+    <div class="spare-marquee-wrapper" data-aos="fade-up">
+      <div class="spare-marquee">
+        <div class="spare-chip"><i class="fa-solid fa-cog"></i> Brake Pads</div>
+        <div class="spare-chip"><i class="fa-solid fa-screwdriver-wrench"></i> Air Filter</div>
+        <div class="spare-chip"><i class="fa-solid fa-battery-quarter"></i> Battery Pack</div>
+        <div class="spare-chip"><i class="fa-solid fa-head-side-mask"></i> Helmet Shield</div>
+        <div class="spare-chip"><i class="fa-solid fa-snowflake"></i> Radiator Hose</div>
+        <div class="spare-chip"><i class="fa-solid fa-circle-half-stroke"></i> Spark Plug</div>
+        <div class="spare-chip"><i class="fa-solid fa-car-battery"></i> Tail Light</div>
+        <div class="spare-chip"><i class="fa-solid fa-handshake-simple"></i> Chain Lube</div>
+        <div class="spare-chip"><i class="fa-solid fa-brake-warning"></i> Brake Discs</div>
+        <div class="spare-chip"><i class="fa-solid fa-gear"></i> Clutch Plate</div>
+        <div class="spare-chip"><i class="fa-solid fa-cog"></i> Brake Pads</div>
+        <div class="spare-chip"><i class="fa-solid fa-screwdriver-wrench"></i> Air Filter</div>
+        <div class="spare-chip"><i class="fa-solid fa-battery-quarter"></i> Battery Pack</div>
+        <div class="spare-chip"><i class="fa-solid fa-head-side-mask"></i> Helmet Shield</div>
+        <div class="spare-chip"><i class="fa-solid fa-snowflake"></i> Radiator Hose</div>
+        <div class="spare-chip"><i class="fa-solid fa-circle-half-stroke"></i> Spark Plug</div>
+        <div class="spare-chip"><i class="fa-solid fa-car-battery"></i> Tail Light</div>
+        <div class="spare-chip"><i class="fa-solid fa-handshake-simple"></i> Chain Lube</div>
+        <div class="spare-chip"><i class="fa-solid fa-brake-warning"></i> Brake Discs</div>
+        <div class="spare-chip"><i class="fa-solid fa-gear"></i> Clutch Plate</div>
+      </div>
+    </div>
+    <div class="row g-4 spare-cards">
+      <div class="col-lg-3 col-md-6" data-aos="fade-up">
+        <div class="bike-card glass">
+          <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=Brake+Pad+Set" alt="Brake Pad Set"></div>
+          <div class="bike-card-body">
+            <span class="bike-card-brand">Bybre</span>
+            <h3 class="bike-card-title">Front Disc Brake Pad Set</h3>
+            <div class="bike-card-footer"><span class="price-current">₹1,305</span><a href="spare-part-details.html" class="btn btn-primary btn-sm">Add</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="bike-card glass">
+          <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=Air+Filter" alt="Air Filter"></div>
+          <div class="bike-card-body">
+            <span class="bike-card-brand">K&N</span>
+            <h3 class="bike-card-title">Air Filter Element</h3>
+            <div class="bike-card-footer"><span class="price-current">₹850</span><a href="spare-part-details.html" class="btn btn-primary btn-sm">Add</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="bike-card glass">
+          <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=LED+Headlight" alt="LED Headlight"></div>
+          <div class="bike-card-body">
+            <span class="bike-card-brand">Osram</span>
+            <h3 class="bike-card-title">LED Headlight Assembly</h3>
+            <div class="bike-card-footer"><span class="price-current">₹2,720</span><a href="spare-part-details.html" class="btn btn-primary btn-sm">Add</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="bike-card glass">
+          <div class="bike-card-img"><img src="https://placehold.co/400x300/2b0812/e8b84b?text=Shock+Absorber" alt="Shock Absorber"></div>
+          <div class="bike-card-body">
+            <span class="bike-card-brand">Gabriel</span>
+            <h3 class="bike-card-title">Rear Shock Absorber</h3>
+            <div class="bike-card-footer"><span class="price-current">₹4,275</span><a href="spare-part-details.html" class="btn btn-primary btn-sm">Add</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- BEST SELLING SPARE PARTS & ACCESSORIES COLLECTION -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="row g-5">
+      <div class="col-lg-6" data-aos="fade-up">
+        <span class="section-eyebrow">Top Rated</span>
+        <h2 class="section-title mb-4">Best Selling Spare Parts</h2>
+        <div class="d-flex flex-column gap-3">
+          <div class="glass p-3 d-flex align-items-center gap-3">
+            <img src="https://placehold.co/70x70/2b0812/e8b84b?text=P1" class="rounded-3" alt="Brake Pad">
+            <div class="flex-grow-1">
+              <h6 class="mb-1">Front Disc Brake Pad Set</h6>
+              <small class="text-muted">₹1,305 · <i class="fa-solid fa-star text-gold"></i> 4.5</small>
+            </div>
+            <a href="spare-part-details.html" class="btn btn-outline btn-sm">View</a>
+          </div>
+          <div class="glass p-3 d-flex align-items-center gap-3">
+            <img src="https://placehold.co/70x70/2b0812/e8b84b?text=P2" class="rounded-3" alt="Air Filter">
+            <div class="flex-grow-1">
+              <h6 class="mb-1">Air Filter Element</h6>
+              <small class="text-muted">₹850 · <i class="fa-solid fa-star text-gold"></i> 4.3</small>
+            </div>
+            <a href="spare-part-details.html" class="btn btn-outline btn-sm">View</a>
+          </div>
+          <div class="glass p-3 d-flex align-items-center gap-3">
+            <img src="https://placehold.co/70x70/2b0812/e8b84b?text=P3" class="rounded-3" alt="Alloy Wheel">
+            <div class="flex-grow-1">
+              <h6 class="mb-1">Alloy Wheel Set</h6>
+              <small class="text-muted">₹11,500 · <i class="fa-solid fa-star text-gold"></i> 4.7</small>
+            </div>
+            <a href="spare-part-details.html" class="btn btn-outline btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150">
+        <span class="section-eyebrow">Gear Up</span>
+        <h2 class="section-title mb-4">Accessories Collection</h2>
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="glass p-3 text-center">
+              <img src="https://placehold.co/150x120/2b0812/e8b84b?text=Helmet" class="rounded-3 mb-2 mx-auto" alt="Helmet">
+              <h6>Full Face Helmet</h6>
+              <span class="price-current">₹3,150</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="glass p-3 text-center">
+              <img src="https://placehold.co/150x120/2b0812/e8b84b?text=Gloves" class="rounded-3 mb-2 mx-auto" alt="Gloves">
+              <h6>Riding Gloves</h6>
+              <span class="price-current">₹1,200</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="glass p-3 text-center">
+              <img src="https://placehold.co/150x120/2b0812/e8b84b?text=Saddle+Bags" class="rounded-3 mb-2 mx-auto" alt="Saddle Bags">
+              <h6>Saddle Bags Set</h6>
+              <span class="price-current">₹3,696</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="glass p-3 text-center">
+              <img src="https://placehold.co/150x120/2b0812/e8b84b?text=Bike+Cover" class="rounded-3 mb-2 mx-auto" alt="Bike Cover">
+              <h6>All Weather Cover</h6>
+              <span class="price-current">₹950</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="speed-divider"></div>
+
+<!-- ============================================================ -->
+<!-- COMPARE BIKES -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Decide Confidently</span>
+        <h2 class="section-title">Compare Bikes</h2>
+        <p class="section-subtitle">Put two or more bikes side-by-side and compare specs before you buy.</p>
+      </div>
+      <a href="compare.html" class="btn btn-outline btn-sm">Open Full Comparison</a>
+    </div>
+    <div class="compare-table-wrap glass" data-aos="fade-up">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th>Classic 350</th>
+            <th>Duke 390</th>
+            <th>Ather 450X</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Engine</td><td>349cc</td><td>373cc</td><td>Electric Motor</td></tr>
+          <tr><td>Mileage</td><td>36.5 kmpl</td><td>25 kmpl</td><td>~150 km/charge</td></tr>
+          <tr><td>Top Speed</td><td>114 km/h</td><td>167 km/h</td><td>90 km/h</td></tr>
+          <tr><td>ABS</td><td>Dual Channel</td><td>Dual Channel</td><td>Single Channel</td></tr>
+          <tr><td>Price</td><td>₹1,99,000</td><td>₹3,05,000</td><td>₹1,45,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- WHY CHOOSE US -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Our Promise</span>
+        <h2 class="section-title">Why Choose BikeZone</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6" data-aos="fade-up">
+        <div class="feature-item glass">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h4>100% Genuine Parts</h4>
+          <p class="text-muted small mt-2">Every spare part is sourced directly from certified manufacturers.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-item glass">
+          <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h4>Fast Delivery</h4>
+          <p class="text-muted small mt-2">Doorstep delivery in 120+ cities across the country.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-item glass">
+          <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+          <h4>Easy Returns</h4>
+          <p class="text-muted small mt-2">7-day hassle-free return policy on all spare parts and accessories.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-item glass">
+          <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+          <h4>24/7 Support</h4>
+          <p class="text-muted small mt-2">Our riders' support team is always ready to help you out.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- BIKE SPECIFICATION HIGHLIGHTS -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <img src="https://placehold.co/600x420/2b0812/e8b84b?text=Duke+390+Specs" class="rounded-4 w-100" alt="Duke 390 specs">
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <span class="section-eyebrow">Spec Spotlight</span>
+        <h2 class="section-title">KTM Duke 390</h2>
+        <p class="section-subtitle mb-4">Built on a trellis frame with a TFT dash and ride-by-wire throttle, the Duke 390 delivers track-level performance for everyday roads.</p>
+        <div class="row g-3">
+          <div class="col-6"><div class="glass p-3"><small class="text-muted d-block">Engine</small><strong>373cc, Liquid Cooled</strong></div></div>
+          <div class="col-6"><div class="glass p-3"><small class="text-muted d-block">Power</small><strong>45.3 PS @ 9000 rpm</strong></div></div>
+          <div class="col-6"><div class="glass p-3"><small class="text-muted d-block">Top Speed</small><strong>167 km/h</strong></div></div>
+          <div class="col-6"><div class="glass p-3"><small class="text-muted d-block">Weight</small><strong>172 kg</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="speed-divider"></div>
+
+<!-- ============================================================ -->
+<!-- CUSTOMER TESTIMONIALS -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Rider Stories</span>
+        <h2 class="section-title">What Our Customers Say</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up">
+        <div class="testimonial-card glass">
+          <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="testimonial-text">"Ordered a Classic 350 and the whole process — from browsing to delivery — was smooth and transparent."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div><div class="testimonial-name">Arjun Mehta</div><div class="testimonial-role">Pune, Maharashtra</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="testimonial-card glass">
+          <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+          <p class="testimonial-text">"Genuine spare parts at fair prices. The compare feature helped me pick the right shock absorber."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">P</div>
+            <div><div class="testimonial-name">Priya Nair</div><div class="testimonial-role">Kochi, Kerala</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="testimonial-card glass">
+          <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="testimonial-text">"Bought my Ather 450X here — great support team and quick doorstep delivery within 4 days."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">R</div>
+            <div><div class="testimonial-name">Rohit Sharma</div><div class="testimonial-role">Bengaluru, Karnataka</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- STATISTICS COUNTER -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="stats-strip glass" data-aos="zoom-in">
+      <div class="stat-block"><span class="stat-number" data-count="25000" data-suffix="+">0</span><div class="stat-label">Bikes Sold</div></div>
+      <div class="stat-block"><span class="stat-number" data-count="300" data-suffix="+">0</span><div class="stat-label">Bike Models</div></div>
+      <div class="stat-block"><span class="stat-number" data-count="120" data-suffix="+">0</span><div class="stat-label">Cities Covered</div></div>
+      <div class="stat-block"><span class="stat-number" data-count="4900" data-suffix="+">0</span><div class="stat-label">5-Star Reviews</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- BIKE GALLERY -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Snapshots</span>
+        <h2 class="section-title">Bike Gallery</h2>
+      </div>
+    </div>
+    <div class="gallery-grid" data-aos="fade-up">
+      <a href="https://www.yamaha-motor-india.com/" target="_blank" rel="noopener noreferrer" class="gallery-item tall" aria-label="Open Yamaha R15 / MT15 website"><img src="images/gallery1.jpg" alt="Yamaha R15 / MT15 gallery image"></a>
+      <a href="https://www.yamaha-motor-india.com/" target="_blank" rel="noopener noreferrer" class="gallery-item" aria-label="Open Yamaha R15 / MT15 website"><img src="images/gallery2.jpg" alt="Yamaha R15 / MT15 gallery image"></a>
+      <a href="https://www.bajajauto.com/" target="_blank" rel="noopener noreferrer" class="gallery-item" aria-label="Open Bajaj RS200 / NS200 website"><img src="images/gallery3.jpg" alt="Bajaj RS200 / NS200 gallery image"></a>
+      <a href="https://www.ktm.com/en-in.html" target="_blank" rel="noopener noreferrer" class="gallery-item" aria-label="Open KTM Duke / RC200 website"><img src="images/gallery4.jpg" alt="KTM Duke / RC200 gallery image"></a>
+      <a href="https://www.bajajauto.com/" target="_blank" rel="noopener noreferrer" class="gallery-item" aria-label="Open Bajaj RS200 / NS200 website"><img src="images/gallery5.jpg" alt="Bajaj RS200 / NS200 gallery image"></a>
+      <a href="https://www.ktm.com/en-in.html" target="_blank" rel="noopener noreferrer" class="gallery-item tall" aria-label="Open KTM Duke / RC200 website"><img src="images/gallery6.jpg" alt="KTM Duke / RC200 gallery image"></a>
+      <a href="https://www.royalenfield.com/in/en/" target="_blank" rel="noopener noreferrer" class="gallery-item" aria-label="Open Royal Enfield Bullet website"><img src="images/gallery7.jpg" alt="Royal Enfield Bullet gallery image"></a>
+    </div>
+  </div>
+</section>
+
+<div class="speed-divider"></div>
+
+<!-- ============================================================ -->
+<!-- LATEST NEWS & BLOG -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">From The Blog</span>
+        <h2 class="section-title">Latest News & Guides</h2>
+      </div>
+      <a href="#" class="btn btn-outline btn-sm">View All Posts</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up">
+        <div class="blog-card glass">
+          <div class="blog-img"><img src="images/blog1.jpg" alt="Blog post 1"></div>
+          <div class="blog-body">
+            <span class="blog-date">July 10, 2026</span>
+            <h3 class="blog-title">5 Tips to Extend Your Bike's Engine Life</h3>
+            <p class="blog-excerpt">Simple maintenance habits that save you money on repairs down the line.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="blog-card glass">
+          <div class="blog-img"><img src="images/blog2.jpg" alt="Blog post 2"></div>
+          <div class="blog-body">
+            <span class="blog-date">July 3, 2026</span>
+            <h3 class="blog-title">Electric vs Petrol: Which Should You Buy in 2026?</h3>
+            <p class="blog-excerpt">A practical cost and performance comparison for city riders.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="blog-card glass">
+          <div class="blog-img"><img src="images/blog3.jpg" alt="Blog post 3"></div>
+          <div class="blog-body">
+            <span class="blog-date">June 28, 2026</span>
+            <h3 class="blog-title">Monsoon Riding Checklist Every Rider Needs</h3>
+            <p class="blog-excerpt">Stay safe and keep your bike in top shape through the rainy season.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FAQ -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="row g-5">
+      <div class="col-lg-4" data-aos="fade-right">
+        <span class="section-eyebrow">Need Help?</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Can't find what you're looking for? <a href="contact.html" class="text-gold">Contact our support team</a>.</p>
+      </div>
+      <div class="col-lg-8" data-aos="fade-left">
+        <div class="faq-item glass open">
+          <div class="faq-question">How long does delivery take? <i class="fa-solid fa-plus"></i></div>
+          <div class="faq-answer">Bikes are typically delivered within 5-10 business days depending on your location. Spare parts and accessories ship within 2-4 days.</div>
+        </div>
+        <div class="faq-item glass">
+          <div class="faq-question">Can I return a spare part if it doesn't fit? <i class="fa-solid fa-plus"></i></div>
+          <div class="faq-answer">Yes, we offer a 7-day hassle-free return window for spare parts and accessories in unused, original condition.</div>
+        </div>
+        <div class="faq-item glass">
+          <div class="faq-question">Do you offer EMI options for bike purchases? <i class="fa-solid fa-plus"></i></div>
+          <div class="faq-answer">Yes, EMI options are available through our partner banks and NBFCs at checkout.</div>
+        </div>
+        <div class="faq-item glass">
+          <div class="faq-question">Is installation support available for spare parts? <i class="fa-solid fa-plus"></i></div>
+          <div class="faq-answer">We partner with certified local mechanics in select cities who can install parts ordered through BikeZone.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- NEWSLETTER / CALL TO ACTION -->
+<!-- ============================================================ -->
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="cta-banner glass" data-aos="zoom-in">
+      <span class="section-eyebrow">Stay In The Loop</span>
+      <h2 class="section-title">Get Exclusive Offers & New Launch Alerts</h2>
+      <p class="section-subtitle mx-auto text-center">Subscribe to our newsletter and be the first to know about new bikes, spare part deals and seasonal discounts.</p>
+      <form class="newsletter-form">
+        <label for="newsletterEmail" class="visually-hidden">Email address</label>
+        <input id="newsletterEmail" name="email" type="email" placeholder="Enter your email address" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CONTACT INFORMATION & GOOGLE MAP -->
+<!-- ============================================================ -->
+<section class="section pt-0" id="contact">
+  <div class="container-xl">
+    <div class="section-head" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Visit Or Reach Us</span>
+        <h2 class="section-title">Contact Information</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-right">
+        <div class="contact-info-card glass">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><h6>Head Office</h6><p class="text-muted mb-0 small">42, MG Road, Bengaluru, Karnataka, India - 560001</p></div>
+        </div>
+        <div class="contact-info-card glass">
+          <i class="fa-solid fa-phone"></i>
+          <div><h6>Call Us</h6><p class="text-muted mb-0 small">+91 98765 43210</p></div>
+        </div>
+        <div class="contact-info-card glass">
+          <i class="fa-solid fa-envelope"></i>
+          <div><h6>Email Us</h6><p class="text-muted mb-0 small">support@bikezone.com</p></div>
+        </div>
+        <div class="contact-info-card glass contact-social-card">
+          <div class="social-icons social-icons-inline">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8" data-aos="fade-left">
+        <div class="map-frame glass">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0!2d77.5946!3d12.9716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU4JzE3LjgiTiA3N8KwMzUnNDAuMiJF!5e0!3m2!1sen!2sin!4v1000000000000" allowfullscreen="" loading="lazy" title="BikeZone location map"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer class="footer">
+  <div class="container-xl">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand"><i class="fa-solid fa-motorcycle"></i> Bike<span>Zone</span></a>
+        <p class="footer-brand-desc">Your premium destination for bikes, spare parts and accessories. Ride bold, own the road.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="bikes.html">Bikes</a></li>
+          <li><a href="spare-parts.html">Spare Parts</a></li>
+          <li><a href="compare.html">Compare Bikes</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Customer Services</h5>
+        <ul class="footer-links">
+          <li><a href="dashboard.html">My Account</a></li>
+          <li><a href="dashboard.html#orders">My Orders</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="contact.html">Support</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Downloads</h5>
+        <ul class="footer-links">
+          <li><a href="#">Download Invoice</a></li>
+          <li><a href="#">Product Catalog (PDF)</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Newsletter</h5>
+        <p class="text-muted small mb-3">Get updates on new arrivals and exclusive offers.</p>
+        <form class="d-flex gap-2">
+          <input type="email" placeholder="Email address" class="form-control bg-transparent text-light border-secondary">
+          <button class="btn btn-primary btn-sm"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BikeZone. All rights reserved.</span>
+      <span>Designed &amp; Built for Riders, By Riders.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="aiAgentPopup" class="ai-agent-popup d-none" aria-hidden="true">
+  <div class="ai-agent-popup-header">
+    <span>BikeZone AI</span>
+    <button id="closeAiPopup" class="btn btn-outline btn-sm" type="button" aria-label="Close AI panel"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="ai-agent-popup-body">
+    <p>Ask for bike recommendations, loan advice, or compare models. Get the answer directly in the panel below.</p>
+    <div class="ai-agent-service-buttons">
+      <button class="btn btn-outline btn-sm ai-service-btn active" data-source="BikeZone AI">BikeZone AI</button>
+      <button class="btn btn-outline btn-sm ai-service-btn" data-source="Gemini">Gemini</button>
+      <button class="btn btn-outline btn-sm ai-service-btn" data-source="Copilot">Copilot</button>
+    </div>
+    <div id="aiAgentResponse" class="ai-agent-response">Ready to help. Ask a bike question below.</div>
+  </div>
+  <div class="ai-agent-popup-footer">
+    <input id="aiQueryInput" type="text" placeholder="Ask about bikes, loans or brands" aria-label="Ask BikeZone AI">
+    <button id="aiQueryBtn" class="btn btn-primary btn-sm" type="button">Send</button>
+  </div>
+</div>
+<button id="openAiFixedBtn" class="ai-launcher-btn" aria-label="Open BikeZone AI"><i class="fa-solid fa-robot"></i></button>
+<button class="scroll-top-btn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS -->
+<!-- ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script>
+  const brandSwiper = new Swiper('.brandSwiper', {
+    slidesPerView: 2,
+    spaceBetween: 20,
+    loop: true,
+    autoplay: { delay: 2000, disableOnInteraction: false },
+    breakpoints: {
+      576: { slidesPerView: 3 },
+      768: { slidesPerView: 4 },
+      1024: { slidesPerView: 6 }
+    }
+  });
+</script>
+</body>
+</html>
